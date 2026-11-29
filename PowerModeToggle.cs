@@ -1182,8 +1182,7 @@ namespace PowerModeToggle
                        "Error " + err + ". Power modes need the Balanced power plan, which may be missing on this PC.",
                        ToolTipIcon.Error);
             else if (notify && settings.ShowNotifications)
-                // Two lines: Windows 11 25H2 shows the logo of a one-line notification only at text size.
-                Notify("Power mode", Label(mode), ToolTipIcon.None, mode);
+                Notify(null, Label(mode), ToolTipIcon.None, mode);
         }
 
         AboutForm about;
