@@ -23,7 +23,7 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("Hafnium")]
 [assembly: AssemblyProduct("Power Mode Toggle")]
 [assembly: AssemblyCopyright("Copyright \u00A9 2026 Hafnium")]
-[assembly: AssemblyVersion("1.7.0.0")]
+[assembly: AssemblyVersion("1.7.1.0")]
 
 namespace PowerModeToggle
 {
@@ -413,24 +413,19 @@ namespace PowerModeToggle
 
         static string Image(PowerMode mode)
         {
-            var path = Path.Combine(ImageDir, mode.ToString().ToLowerInvariant() + ".png");
+            // Windows caches toast images by path, so the size is in the name: a new name makes it
+            // load the new image instead of the smaller, padded one written by versions before 1.7.1.
+            const int Size = 256; // large enough to stay sharp at high display scales
+            var path = Path.Combine(ImageDir, mode.ToString().ToLowerInvariant() + "-" + Size + ".png");
             // Rewrite once per run, so images left by an older version with other icons get replaced.
             if (!written.Contains(mode) || !File.Exists(path))
             {
                 written.Add(mode);
                 Directory.CreateDirectory(ImageDir);
-                // Windows shows the logo at a fixed size; transparent padding makes the icon look smaller.
-                const int Canvas = 128, IconSize = 88;
-                using (var bmp = new Bitmap(Canvas, Canvas))
-                using (var icon = Icons.Draw(mode, IconSize))
-                {
-                    using (var g = Graphics.FromImage(bmp))
-                    {
-                        g.Clear(Color.Transparent);
-                        g.DrawImage(icon, (Canvas - IconSize) / 2, (Canvas - IconSize) / 2, IconSize, IconSize);
-                    }
+                // The bolt fills the whole image: Windows shows the logo at a fixed size, so any
+                // transparent padding would only make the icon smaller.
+                using (var bmp = Icons.Draw(mode, Size))
                     bmp.Save(path, System.Drawing.Imaging.ImageFormat.Png);
-                }
             }
             return path;
         }

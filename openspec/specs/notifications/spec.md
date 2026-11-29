@@ -7,11 +7,16 @@ Tell the user what happened when there is no other visible feedback, and warn ab
 
 ### Requirement: Mode notification
 After a shortcut switch, the app SHALL show a short, silent Windows notification with the new mode's
-name and colored icon. A new mode notification SHALL replace the previous one instead of piling up.
+name and colored icon. The icon SHALL fill the notification's icon area and stay sharp at high display
+scales. A new mode notification SHALL replace the previous one instead of piling up.
 
 #### Scenario: Two quick switches
 - **WHEN** the user presses the toggle shortcut twice in a row
 - **THEN** only the latest mode is shown
+
+#### Scenario: High display scale
+- **WHEN** the display scale is 150% or more and the user switches with a shortcut
+- **THEN** the notification shows the mode icon at full size and sharp, not small or blurry
 
 ### Requirement: Warnings and errors
 Warnings, errors and update messages SHALL be shown as notifications with a title and the normal
