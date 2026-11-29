@@ -6,8 +6,8 @@ Tell the user what happened when there is no other visible feedback, and warn ab
 ## Requirements
 
 ### Requirement: Mode notification
-After a shortcut switch, the app SHALL show a short, silent Windows notification with the new mode's
-name and colored icon. The icon SHALL fill the notification's icon area and stay sharp at high display
+After a shortcut switch, the app SHALL show a short, silent Windows notification with the title
+"Power mode", the new mode's name and its colored icon. The icon SHALL fill the notification's icon area and stay sharp at high display
 scales. A new mode notification SHALL replace the previous one instead of piling up.
 
 #### Scenario: Two quick switches
